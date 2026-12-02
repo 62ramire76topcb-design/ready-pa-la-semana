@@ -373,7 +373,8 @@ export default function AdminPage() {
                     <label className="block text-sm font-medium mb-1">Stock</label>
                     <input
                       type="number"
-                      min="0"\. value={form.stock}
+                      min="0"
+                      value={form.stock}
                       onChange={(e) => setForm((f) => ({ ...f, stock: e.target.value }))}
                       className="w-full px-3 py-2 rounded-lg border border-gray-200 focus:border-brand-600 focus:outline-none"
                     />
