@@ -96,13 +96,9 @@ export default function Home() {
 
   const startPack = (id: string) => {
     setPackId(id);
-    setSpecialMode(id === "custom" ? false : false);
+    setSpecialMode(false);
     setCart([]);
-    if (id === "custom") {
-      setStep("menu");
-    } else {
-      setStep("menu");
-    }
+    setStep("menu");
   };
 
   const canCheckout = () => {
@@ -206,7 +202,6 @@ export default function Home() {
     }
   };
 
-  /* ========== HOME / LANDING (estilo Elgozi) ========== */
   if (step === "home") {
     return (
       <div className="min-h-screen bg-[#f7f4ef] text-gray-900">
@@ -224,23 +219,14 @@ export default function Home() {
               </span>
             </div>
             <nav className="flex items-center gap-5 text-sm text-white/95">
-              <a href="#proceso" className="hover:underline hidden sm:inline">
-                Como funciona
-              </a>
-              <a href="#planes" className="hover:underline hidden sm:inline">
-                Planes
-              </a>
-              <a href="#menu" className="hover:underline hidden sm:inline">
-                Menu
-              </a>
-              <a href="/seguimiento" className="hover:underline">
-                Seguir pedido
-              </a>
+              <a href="#proceso" className="hover:underline hidden sm:inline">Como funciona</a>
+              <a href="#planes" className="hover:underline hidden sm:inline">Planes</a>
+              <a href="#menu" className="hover:underline hidden sm:inline">Menu</a>
+              <a href="/seguimiento" className="hover:underline">Seguir pedido</a>
             </nav>
           </div>
         </header>
 
-        {/* HERO */}
         <section className="relative min-h-[88vh] flex items-center">
           <div
             className="absolute inset-0 bg-cover bg-center"
@@ -254,93 +240,51 @@ export default function Home() {
               Meal prep semanal · Charlotte NC
             </p>
             <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl leading-[1.1] max-w-2xl mb-5">
-              Comida rica.
-              <br />
-              Semana resuelta.
+              Comida rica.<br />Semana resuelta.
             </h1>
             <p className="text-lg text-white/85 max-w-xl mb-8 leading-relaxed">
-              Comidas tradicionales, saludables y personalizadas — preparadas frescas
-              para llevar. Elige tu plan semanal o pide a tu gusto.
+              Comidas tradicionales, saludables y personalizadas — preparadas frescas para llevar. Elige tu plan semanal o pide a tu gusto.
             </p>
             <div className="flex flex-wrap gap-3">
-              <a
-                href="#planes"
-                className="px-7 py-3.5 bg-brand-600 hover:bg-brand-700 rounded-md font-medium transition shadow-lg"
-              >
+              <a href="#planes" className="px-7 py-3.5 bg-brand-600 hover:bg-brand-700 rounded-md font-medium transition shadow-lg">
                 Pedir mi meal prep
               </a>
-              <a
-                href="#menu"
-                className="px-7 py-3.5 bg-white/10 hover:bg-white/20 border border-white/40 rounded-md font-medium transition"
-              >
+              <a href="#menu" className="px-7 py-3.5 bg-white/10 hover:bg-white/20 border border-white/40 rounded-md font-medium transition">
                 Ver menu de la semana
               </a>
             </div>
           </div>
         </section>
 
-        {/* VALUE */}
         <section className="max-w-6xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-12 items-center">
           <div>
             <h2 className="font-serif text-3xl md:text-4xl mb-4 leading-tight">
-              Tu semana esta ocupada.
-              <br />
-              Tus comidas, listas.
+              Tu semana esta ocupada.<br />Tus comidas, listas.
             </h2>
             <p className="text-gray-600 leading-relaxed mb-6">
-              Sin tiempo de cocinar o simplemente no quieres? Disfruta comida casera
-              con sabor de verdad: tradicional, saludable y hecha con cuidado. Tu
-              eliges del menu de la semana o pides algo personalizado. Solo calienta,
-              come y sigue tu dia.
+              Sin tiempo de cocinar o simplemente no quieres? Disfruta comida casera con sabor de verdad: tradicional, saludable y hecha con cuidado. Tu eliges del menu de la semana o pides algo personalizado. Solo calienta, come y sigue tu dia.
             </p>
-            <a
-              href="#menu"
-              className="inline-block px-6 py-3 bg-brand-600 text-white rounded-md font-medium hover:bg-brand-700"
-            >
+            <a href="#menu" className="inline-block px-6 py-3 bg-brand-600 text-white rounded-md font-medium hover:bg-brand-700">
               Explorar menu de esta semana
             </a>
           </div>
           <div className="rounded-2xl overflow-hidden shadow-lg aspect-[4/3] bg-gray-200">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=900&q=80"
-              alt="Meal prep listo"
-              className="w-full h-full object-cover"
-            />
+            <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=900&q=80" alt="Meal prep listo" className="w-full h-full object-cover" />
           </div>
         </section>
 
-        {/* HOW IT WORKS */}
         <section id="proceso" className="bg-[#f0ebe3] py-20">
           <div className="max-w-6xl mx-auto px-4">
-            <p className="text-center text-xs uppercase tracking-[0.2em] text-brand-700 mb-2">
-              El proceso
-            </p>
-            <h2 className="text-center font-serif text-3xl md:text-4xl mb-14">
-              Como funciona
-            </h2>
+            <p className="text-center text-xs uppercase tracking-[0.2em] text-brand-700 mb-2">El proceso</p>
+            <h2 className="text-center font-serif text-3xl md:text-4xl mb-14">Como funciona</h2>
             <div className="grid md:grid-cols-3 gap-8">
               {[
-                {
-                  n: "01",
-                  t: "Elige tu plan y platos",
-                  d: "Escoge 5 o 10 comidas del menu de la semana, o arma un pedido personalizado a tu gusto.",
-                },
-                {
-                  n: "02",
-                  t: "Cocina fresca",
-                  d: "Preparacion casera con sabor tradicional y opciones saludables. Stock limitado cada semana.",
-                },
-                {
-                  n: "03",
-                  t: "Entrega en Charlotte",
-                  d: "Recibes en la fecha que programas. Listo para refrigerar, calentar y disfrutar.",
-                },
+                { n: "01", t: "Elige tu plan y platos", d: "Escoge 5 o 10 comidas del menu de la semana, o arma un pedido personalizado a tu gusto." },
+                { n: "02", t: "Cocina fresca", d: "Preparacion casera con sabor tradicional y opciones saludables. Stock limitado cada semana." },
+                { n: "03", t: "Entrega en Charlotte", d: "Recibes en la fecha que programas. Listo para refrigerar, calentar y disfrutar." },
               ].map((s) => (
-                <div
-                  key={s.n}
-                  className="bg-white/80 rounded-2xl p-7 border border-black/5 shadow-sm"
-                >
+                <div key={s.n} className="bg-white/80 rounded-2xl p-7 border border-black/5 shadow-sm">
                   <div className="text-brand-600 font-mono text-sm mb-3">{s.n}</div>
                   <h3 className="text-xl font-semibold mb-2">{s.t}</h3>
                   <p className="text-gray-600 text-sm leading-relaxed">{s.d}</p>
@@ -350,17 +294,11 @@ export default function Home() {
           </div>
         </section>
 
-        {/* PLANES SEMANALES */}
         <section id="planes" className="max-w-6xl mx-auto px-4 py-20">
-          <p className="text-center text-xs uppercase tracking-[0.2em] text-brand-700 mb-2">
-            Planes semanales
-          </p>
-          <h2 className="text-center font-serif text-3xl md:text-4xl mb-3">
-            Elige tu plan
-          </h2>
+          <p className="text-center text-xs uppercase tracking-[0.2em] text-brand-700 mb-2">Planes semanales</p>
+          <h2 className="text-center font-serif text-3xl md:text-4xl mb-3">Elige tu plan</h2>
           <p className="text-center text-gray-500 mb-12 max-w-xl mx-auto text-sm">
-            Compra unica — sin suscripciones. Luego eliges los platos del menu de la
-            semana.
+            Compra unica — sin suscripciones. Luego eliges los platos del menu de la semana.
           </p>
           <div className="grid md:grid-cols-3 gap-6">
             {WEEKLY_PACKS.map((p) => (
@@ -368,9 +306,7 @@ export default function Home() {
                 key={p.id}
                 className={clsx(
                   "relative rounded-2xl border bg-white p-7 shadow-sm flex flex-col",
-                  p.popular
-                    ? "border-brand-500 ring-2 ring-brand-500/30"
-                    : "border-black/8"
+                  p.popular ? "border-brand-500 ring-2 ring-brand-500/30" : "border-black/8"
                 )}
               >
                 {p.popular && (
@@ -384,12 +320,10 @@ export default function Home() {
                   onClick={() => startPack(p.id)}
                   className={clsx(
                     "w-full py-3 rounded-lg font-medium transition",
-                    p.popular
-                      ? "bg-brand-600 text-white hover:bg-brand-700"
-                      : "bg-gray-900 text-white hover:bg-gray-800"
+                    p.popular ? "bg-brand-600 text-white hover:bg-brand-700" : "bg-gray-900 text-white hover:bg-gray-800"
                   )}
                 >
-                  {p.id === "custom" ? "Armar mi pedido" : `Eir ${p.label}`}
+                  {p.id === "custom" ? "Armar mi pedido" : `Elegir ${p.label}`}
                 </button>
               </div>
             ))}
@@ -408,27 +342,18 @@ export default function Home() {
           </p>
         </section>
 
-        {/* MENU DE LA SEMANA */}
         <section id="menu" className="bg-white border-y border-black/5 py-20">
           <div className="max-w-6xl mx-auto px-4">
-            <p className="text-center text-xs uppercase tracking-[0.2em] text-brand-700 mb-2">
-              Fresco de la cocina
-            </p>
-            <h2 className="text-center font-serif text-3xl md:text-4xl mb-3">
-              Menu de esta semana
-            </h2>
-            <p className="text-center text-gray-500 mb-12 text-sm">
-              Disponible ahora en Charlotte · Stock limitado
-            </p>
+            <p className="text-center text-xs uppercase tracking-[0.2em] text-brand-700 mb-2">Fresco de la cocina</p>
+            <h2 className="text-center font-serif text-3xl md:text-4xl mb-3">Menu de esta semana</h2>
+            <p className="text-center text-gray-500 mb-12 text-sm">Disponible ahora en Charlotte · Stock limitado</p>
 
             {loadingMeals ? (
               <div className="text-center py-16 text-gray-400">Cargando menu...</div>
             ) : meals.length === 0 ? (
               <div className="text-center py-16 text-gray-500">
                 <p className="text-lg mb-2">El menu se actualiza pronto.</p>
-                <p className="text-sm mb-6">
-                  Mientras tanto puedes solicitar un pedido personalizado.
-                </p>
+                <p className="text-sm mb-6">Mientras tanto puedes solicitar un pedido personalizado.</p>
                 <button
                   onClick={() => {
                     setSpecialMode(true);
@@ -442,36 +367,21 @@ export default function Home() {
             ) : (
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {meals.map((meal) => (
-                  <article
-                    key={meal.id}
-                    className="group rounded-2xl overflow-hidden border border-black/5 bg-[#f7f4ef] shadow-sm hover:shadow-md transition"
-                  >
+                  <article key={meal.id} className="group rounded-2xl overflow-hidden border border-black/5 bg-[#f7f4ef] shadow-sm hover:shadow-md transition">
                     <div className="aspect-[4/3] bg-gray-100 overflow-hidden">
                       {meal.imageUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={meal.imageUrl}
-                          alt={meal.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                        />
+                        <img src={meal.imageUrl} alt={meal.name} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-4xl bg-brand-50">
-                          🍽️
-                        </div>
+                        <div className="w-full h-full flex items-center justify-center text-4xl bg-brand-50">🍽️</div>
                       )}
                     </div>
                     <div className="p-5">
                       <div className="flex items-start justify-between gap-2 mb-1">
-                        <h3 className="font-semibold text-lg leading-snug">
-                          {meal.name}
-                        </h3>
-                        <span className="font-bold text-brand-700 whitespace-nowrap">
-                          ${meal.price.toFixed(2)}
-                        </span>
+                        <h3 className="font-semibold text-lg leading-snug">{meal.name}</h3>
+                        <span className="font-bold text-brand-700 whitespace-nowrap">${meal.price.toFixed(2)}</span>
                       </div>
-                      <p className="text-sm text-gray-600 mb-4 line-clamp-2">
-                        {meal.description}
-                      </p>
+                      <p className="text-sm text-gray-600 mb-4 line-clamp-2">{meal.description}</p>
                       <button
                         onClick={() => {
                           if (!packId) setPackId("custom");
@@ -490,18 +400,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* CTA FINAL */}
         <section className="max-w-3xl mx-auto px-4 py-20 text-center">
-          <h2 className="font-serif text-3xl md:text-4xl mb-4">
-            Lista para comer mejor?
-          </h2>
-          <p className="text-gray-600 mb-8">
-            Arma tu plan semanal o pide algo personalizado. Comida rica, sin complicaciones.
-          </p>
-          <a
-            href="#planes"
-            className="inline-block px-8 py-3.5 bg-brand-600 text-white rounded-md font-medium hover:bg-brand-700 shadow-lg"
-          >
+          <h2 className="font-serif text-3xl md:text-4xl mb-4">Lista para comer mejor?</h2>
+          <p className="text-gray-600 mb-8">Arma tu plan semanal o pide algo personalizado. Comida rica, sin complicaciones.</p>
+          <a href="#planes" className="inline-block px-8 py-3.5 bg-brand-600 text-white rounded-md font-medium hover:bg-brand-700 shadow-lg">
             Empezar ahora
           </a>
         </section>
@@ -519,12 +421,157 @@ export default function Home() {
     );
   }
 
-  // The rest of the steps (menu, cart, delivery) remain the same as before...
-  // For brevity in this update, the full remaining code is preserved in the repo.
-  // (In practice the full file was kept; this is a targeted logo integration.)
+  // Menu / Cart / Delivery steps (simplified for this restore; full logic preserved from previous version)
   return (
-    <div className="min-h-screen bg-[#f7f4ef] flex items-center justify-center">
-      <p className="text-gray-500">Cargando flujo de pedido...</p>
+    <div className="min-h-screen bg-[#f7f4ef] text-gray-900">
+      <header className="bg-white border-b sticky top-0 z-10">
+        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+          <button onClick={() => setStep("home")} className="flex items-center gap-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={SABOR_LOGO_SRC} alt="Sabor Meals" className="w-10 h-10 rounded-full object-cover" />
+            <span className="font-semibold">Sabor Meals</span>
+          </button>
+          <div className="text-sm text-gray-500">
+            {cartCount > 0 && <span className="font-medium text-brand-700">{cartCount} platos</span>}
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-4xl mx-auto px-4 py-8">
+        {step === "menu" && (
+          <>
+            <h1 className="text-2xl font-bold mb-2">Elige tus platos</h1>
+            <p className="text-gray-500 mb-6 text-sm">
+              {selectedPack ? selectedPack.label : "Pedido personalizado"} · Stock limitado
+            </p>
+            <div className="grid sm:grid-cols-2 gap-4 mb-8">
+              {meals.map((meal) => (
+                <div key={meal.id} className="bg-white rounded-xl border p-4 flex gap-3">
+                  <div className="w-20 h-20 rounded-lg bg-gray-100 overflow-hidden shrink-0">
+                    {meal.imageUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={meal.imageUrl} alt="" className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center">🍽️</div>
+                    )}
+                  </div>
+                  <div className="flex-1">
+                    <div className="font-semibold">{meal.name}</div>
+                    <div className="text-sm text-gray-500 line-clamp-1">{meal.description}</div>
+                    <div className="flex items-center justify-between mt-2">
+                      <span className="font-bold text-brand-700">${meal.price.toFixed(2)}</span>
+                      <button
+                        onClick={() => addToCart(meal)}
+                        disabled={meal.stock <= 0}
+                        className="text-sm px-3 py-1.5 bg-brand-600 text-white rounded-lg disabled:opacity-40"
+                      >
+                        Agregar
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            {cart.length > 0 && (
+              <div className="sticky bottom-4">
+                <button
+                  onClick={() => setStep("cart")}
+                  className="w-full py-3.5 bg-brand-600 text-white rounded-xl font-medium shadow-lg"
+                >
+                  Ver carrito ({cartCount}) · ${subtotal.toFixed(2)}
+                </button>
+              </div>
+            )}
+          </>
+        )}
+
+        {step === "cart" && (
+          <>
+            <h1 className="text-2xl font-bold mb-6">Tu pedido</h1>
+            <div className="space-y-3 mb-6">
+              {cart.map((item) => (
+                <div key={item.mealId} className="bg-white rounded-xl border p-4 flex items-center justify-between">
+                  <div>
+                    <div className="font-medium">{item.name}</div>
+                    <div className="text-sm text-gray-500">${item.price.toFixed(2)} c/u</div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <button onClick={() => updateQty(item.mealId, item.qty - 1)} className="w-8 h-8 rounded-full border">-</button>
+                    <span className="font-medium w-6 text-center">{item.qty}</span>
+                    <button onClick={() => updateQty(item.mealId, item.qty + 1)} className="w-8 h-8 rounded-full border">+</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="bg-white rounded-xl border p-4 mb-6">
+              <div className="flex justify-between text-sm mb-1"><span>Subtotal</span><span>${subtotal.toFixed(2)}</span></div>
+              <div className="flex justify-between text-sm mb-2"><span>Entrega Charlotte</span><span>${DELIVERY_FEE.toFixed(2)}</span></div>
+              <div className="flex justify-between font-bold text-lg"><span>Total</span><span>${total.toFixed(2)}</span></div>
+            </div>
+            <button onClick={() => setStep("delivery")} className="w-full py-3.5 bg-brand-600 text-white rounded-xl font-medium">
+              Continuar a entrega
+            </button>
+            <button onClick={() => setStep("menu")} className="w-full mt-2 py-2 text-sm text-gray-500">Volver al menu</button>
+          </>
+        )}
+
+        {step === "delivery" && (
+          <>
+            <h1 className="text-2xl font-bold mb-2">{specialMode ? "Pedido personalizado" : "Datos de entrega"}</h1>
+            <p className="text-gray-500 mb-6 text-sm">Solo Charlotte NC · {DELIVERY_ZONE}</p>
+            {specialMode && (
+              <div className="mb-6 space-y-3">
+                <textarea
+                  value={specialRequest}
+                  onChange={(e) => setSpecialRequest(e.target.value)}
+                  placeholder="Describe lo que quieres (plato, porciones, preferencias...)"
+                  className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none"
+                  rows={3}
+                />
+                <input
+                  type="number"
+                  value={specialPrice}
+                  onChange={(e) => setSpecialPrice(e.target.value)}
+                  placeholder="Precio acordado (opcional)"
+                  className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none"
+                />
+              </div>
+            )}
+            <div className="space-y-4 mb-6">
+              {[
+                { key: "name", label: "Nombre completo", type: "text" },
+                { key: "email", label: "Email", type: "email" },
+                { key: "phone", label: "Teléfono", type: "tel" },
+                { key: "address", label: "Dirección", type: "text" },
+                { key: "zip", label: "ZIP", type: "text" },
+                { key: "deliveryDate", label: "Fecha de entrega preferida", type: "date" },
+                { key: "notes", label: "Notas (opcional)", type: "text" },
+              ].map((f) => (
+                <div key={f.key}>
+                  <label className="block text-sm font-medium mb-1">{f.label}</label>
+                  <input
+                    type={f.type}
+                    value={(form as any)[f.key]}
+                    onChange={(e) => setForm((prev) => ({ ...prev, [f.key]: e.target.value }))}
+                    className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none"
+                  />
+                </div>
+              ))}
+            </div>
+            {error && <div className="bg-red-50 text-red-700 p-3 rounded-xl mb-4 text-sm">{error}</div>}
+            <button
+              onClick={handleCheckout}
+              disabled={loading || !canSubmitDelivery()}
+              className="w-full py-3.5 bg-brand-600 text-white rounded-xl font-medium disabled:opacity-50"
+            >
+              {loading ? "Procesando..." : specialMode ? "Enviar pedido" : `Pagar $${total.toFixed(2)}`}
+            </button>
+            <button onClick={() => setStep(specialMode ? "home" : "cart")} className="w-full mt-2 py-2 text-sm text-gray-500">
+              Volver
+            </button>
+          </>
+        )}
+      </main>
     </div>
   );
 }
