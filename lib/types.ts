@@ -9,11 +9,11 @@ export type OrderStatus =
 export interface Meal {
   id?: string;
   name: string;
-  description: string; // ingredientes / descripcion corta
+  description: string;
   price: number;
   imageUrl: string;
-  available: boolean; // disponible hoy / publicado
-  stock: number; // stock bajo editable
+  available: boolean;
+  stock: number;
   createdAt: number;
   updatedAt: number;
 }
@@ -31,7 +31,8 @@ export interface Order {
   orderNumber: string;
   createdAt: number;
   status: OrderStatus;
-  type: "menu" | "special";
+  type: "menu" | "special" | "pack";
+  packLabel?: string;
   customer: {
     name: string;
     email: string;
@@ -42,8 +43,8 @@ export interface Order {
     notes?: string;
   };
   items: CartItem[];
-  specialRequest?: string; // pedido especial
-  deliveryDate?: string; // fecha programada YYYY-MM-DD
+  specialRequest?: string;
+  deliveryDate?: string;
   pricing: {
     subtotal: number;
     deliveryFee: number;
@@ -55,3 +56,28 @@ export interface Order {
 
 export const DELIVERY_ZONE = "Charlotte, NC";
 export const DELIVERY_FEE = 5;
+
+/** Paquetes semanales (compra unica, sin suscripcion) */
+export const WEEKLY_PACKS = [
+  {
+    id: "5",
+    label: "5 comidas",
+    meals: 5,
+    desc: "Ideal para empezar la semana con comida lista.",
+    popular: false,
+  },
+  {
+    id: "10",
+    label: "10 comidas",
+    meals: 10,
+    desc: "Tu semana completa resuelta. El mas pedido.",
+    popular: true,
+  },
+  {
+    id: "custom",
+    label: "Personalizado",
+    meals: 0,
+    desc: "Elige platos sueltos o pide algo especial a tu gusto.",
+    popular: false,
+  },
+] as const;
