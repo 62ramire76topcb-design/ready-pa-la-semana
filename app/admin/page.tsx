@@ -55,17 +55,14 @@ export default function AdminPage() {
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
   const [tab, setTab] = useState<Tab>("meals");
-
   const [meals, setMeals] = useState<Meal[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [dataLoading, setDataLoading] = useState(false);
-
   const [form, setForm] = useState(emptyMealForm);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [formError, setFormError] = useState("");
-
   const [filterStatus, setFilterStatus] = useState<OrderStatus | "all">("all");
   const [search, setSearch] = useState("");
 
@@ -134,9 +131,7 @@ export default function AdminPage() {
       setForm((f) => ({ ...f, imageUrl: url }));
     } catch (err) {
       console.error(err);
-      setFormError(
-        "No se pudo subir la imagen. Revisa Firebase Storage (reglas y bucket)."
-      );
+      setFormError("No se pudo subir la imagen. Revisa Firebase Storage.");
     }
     setUploading(false);
   };
@@ -158,7 +153,6 @@ export default function AdminPage() {
       setFormError("Stock invalido");
       return;
     }
-
     setSaving(true);
     try {
       const payload = {
@@ -169,11 +163,8 @@ export default function AdminPage() {
         available: form.available,
         stock,
       };
-      if (editingId) {
-        await updateMeal(editingId, payload);
-      } else {
-        await createMeal(payload);
-      }
+      if (editingId) await updateMeal(editingId, payload);
+      else await createMeal(payload);
       resetForm();
       await refresh();
     } catch (err) {
@@ -213,7 +204,8 @@ export default function AdminPage() {
           o.customer.name.toLowerCase().includes(q) ||
           o.customer.email.toLowerCase().includes(q) ||
           o.customer.phone.includes(q) ||
-          (o.specialRequest || "").toLowerCase().includes(q)
+          (o.specialRequest || "").toLowerCase().includes(q) ||
+          (o.packLabel || "").toLowerCase().includes(q)
       );
     }
     return list;
@@ -236,10 +228,10 @@ export default function AdminPage() {
         >
           <div className="text-center">
             <div className="w-12 h-12 bg-brand-600 text-white rounded-xl flex items-center justify-center font-bold text-xl mx-auto mb-3">
-              R
+              S
             </div>
-            <h1 className="text-2xl font-bold">Admin · Ready pa&apos; la semana</h1>
-            <p className="text-gray-500 text-sm mt-1">Control del menu y pedidos</p>
+            <h1 className="text-2xl font-bold">Admin · Sabor Meals</h1>
+            <p className="text-gray-500 text-sm mt-1">Menu, stock y pedidos</p>
           </div>
           {authError && (
             <div className="bg-red-50 text-red-700 text-sm p-3 rounded-xl">{authError}</div>
@@ -281,10 +273,10 @@ export default function AdminPage() {
         <div className="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 bg-brand-600 text-white rounded-lg flex items-center justify-center font-bold">
-              R
+              S
             </div>
             <div>
-              <h1 className="font-bold text-lg">Panel Admin</h1>
+              <h1 className="font-bold text-lg">Sabor Meals · Admin</h1>
               <p className="text-xs text-gray-500">{user.email}</p>
             </div>
           </div>
@@ -326,31 +318,24 @@ export default function AdminPage() {
       </header>
 
       <main className="max-w-6xl mx-auto px-4 py-8">
-        {dataLoading && (
-          <p className="text-center text-gray-400 mb-4">Cargando...</p>
-        )}
+        {dataLoading && <p className="text-center text-gray-400 mb-4">Cargando...</p>}
 
         {tab === "meals" && (
           <div className="grid lg:grid-cols-5 gap-8">
-            {/* Formulario */}
             <div className="lg:col-span-2">
               <form
                 onSubmit={saveMeal}
                 className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm space-y-4 sticky top-24"
               >
                 <h2 className="font-bold text-lg">
-                  {editingId ? "Editar plato" : "Agregar plato nuevo"}
+                  {editingId ? "Editar plato" : "Agregar plato al menu"}
                 </h2>
                 <p className="text-xs text-gray-500">
-                  Publica cuando tengas comida lista o sobras para vender rapido.
+                  Publica lo que tengas listo esta semana. Controlas precio, stock e imagen.
                 </p>
-
                 {formError && (
-                  <div className="bg-red-50 text-red-700 text-sm p-3 rounded-xl">
-                    {formError}
-                  </div>
+                  <div className="bg-red-50 text-red-700 text-sm p-3 rounded-xl">{formError}</div>
                 )}
-
                 <div>
                   <label className="block text-sm font-medium mb-1">Nombre</label>
                   <input
@@ -367,10 +352,8 @@ export default function AdminPage() {
                   <textarea
                     rows={3}
                     value={form.description}
-                    onChange={(e) =>
-                      setForm((f) => ({ ...f, description: e.target.value }))
-                    }
-                    placeholder="Pollo, arroz, habichuelas, cilantro..."
+                    onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
+                    placeholder="Pollo, arroz, habichuelas..."
                     className="w-full px-3 py-2 rounded-lg border border-gray-200 focus:border-brand-600 focus:outline-none text-sm"
                   />
                 </div>
@@ -390,14 +373,12 @@ export default function AdminPage() {
                     <label className="block text-sm font-medium mb-1">Stock</label>
                     <input
                       type="number"
-                      min="0"
-                      value={form.stock}
+                      min="0"\. value={form.stock}
                       onChange={(e) => setForm((f) => ({ ...f, stock: e.target.value }))}
                       className="w-full px-3 py-2 rounded-lg border border-gray-200 focus:border-brand-600 focus:outline-none"
                     />
                   </div>
                 </div>
-
                 <div>
                   <label className="block text-sm font-medium mb-1">Imagen</label>
                   <input
@@ -406,40 +387,28 @@ export default function AdminPage() {
                     onChange={(e) => handleImage(e.target.files?.[0] || null)}
                     className="w-full text-sm"
                   />
-                  {uploading && (
-                    <p className="text-xs text-brand-700 mt-1">Subiendo imagen...</p>
-                  )}
+                  {uploading && <p className="text-xs text-brand-700 mt-1">Subiendo...</p>}
                   {form.imageUrl && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={form.imageUrl}
-                      alt="Preview"
-                      className="mt-2 h-28 w-full object-cover rounded-lg"
-                    />
+                    <img src={form.imageUrl} alt="" className="mt-2 h-28 w-full object-cover rounded-lg" />
                   )}
                   <input
                     type="url"
-                    placeholder="O pega una URL de imagen"
+                    placeholder="O pega URL de imagen"
                     value={form.imageUrl}
-                    onChange={(e) =>
-                      setForm((f) => ({ ...f, imageUrl: e.target.value }))
-                    }
+                    onChange={(e) => setForm((f) => ({ ...f, imageUrl: e.target.value }))}
                     className="w-full mt-2 px-3 py-2 rounded-lg border border-gray-200 focus:border-brand-600 focus:outline-none text-sm"
                   />
                 </div>
-
                 <label className="flex items-center gap-2 text-sm">
                   <input
                     type="checkbox"
                     checked={form.available}
-                    onChange={(e) =>
-                      setForm((f) => ({ ...f, available: e.target.checked }))
-                    }
+                    onChange={(e) => setForm((f) => ({ ...f, available: e.target.checked }))}
                     className="rounded border-gray-300"
                   />
-                  Publicado / disponible hoy
+                  Publicado en el menu de esta semana
                 </label>
-
                 <div className="flex gap-2">
                   <button
                     type="submit"
@@ -449,11 +418,7 @@ export default function AdminPage() {
                     {saving ? "Guardando..." : editingId ? "Actualizar" : "Publicar plato"}
                   </button>
                   {editingId && (
-                    <button
-                      type="button"
-                      onClick={resetForm}
-                      className="px-4 py-2.5 border border-gray-200 rounded-xl text-sm"
-                    >
+                    <button type="button" onClick={resetForm} className="px-4 py-2.5 border rounded-xl text-sm">
                       Cancelar
                     </button>
                   )}
@@ -461,77 +426,41 @@ export default function AdminPage() {
               </form>
             </div>
 
-            {/* Lista platos */}
             <div className="lg:col-span-3 space-y-3">
-              <h2 className="font-bold text-lg mb-2">
-                Tus platos ({meals.length})
-              </h2>
+              <h2 className="font-bold text-lg mb-2">Menu ({meals.length})</h2>
               {meals.length === 0 ? (
-                <p className="text-gray-400 py-10 text-center">
-                  Aun no hay platos. Agrega el primero a la izquierda.
-                </p>
+                <p className="text-gray-400 py-10 text-center">Agrega el primer plato.</p>
               ) : (
                 meals.map((meal) => (
-                  <div
-                    key={meal.id}
-                    className="bg-white rounded-xl border border-gray-100 p-4 flex gap-4 shadow-sm"
-                  >
+                  <div key={meal.id} className="bg-white rounded-xl border p-4 flex gap-4 shadow-sm">
                     <div className="w-20 h-20 rounded-lg bg-gray-100 overflow-hidden shrink-0">
                       {meal.imageUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={meal.imageUrl}
-                          alt=""
-                          className="w-full h-full object-cover"
-                        />
+                        <img src={meal.imageUrl} alt="" className="w-full h-full object-cover" />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-2xl">
-                          🍽️
-                        </div>
+                        <div className="w-full h-full flex items-center justify-center text-2xl">🍽️</div>
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="flex flex-wrap justify-between gap-2">
                         <div>
                           <div className="font-semibold">{meal.name}</div>
-                          <div className="text-sm text-gray-500 line-clamp-1">
-                            {meal.description}
-                          </div>
+                          <div className="text-sm text-gray-500 line-clamp-1">{meal.description}</div>
                         </div>
-                        <div className="font-bold text-brand-700">
-                          ${meal.price.toFixed(2)}
-                        </div>
+                        <div className="font-bold text-brand-700">${meal.price.toFixed(2)}</div>
                       </div>
-                      <div className="flex flex-wrap items-center gap-2 mt-2 text-xs">
-                        <span
-                          className={clsx(
-                            "px-2 py-0.5 rounded-full",
-                            meal.available
-                              ? "bg-green-100 text-green-800"
-                              : "bg-gray-100 text-gray-600"
-                          )}
-                        >
-                          {meal.available ? "Publicado" : "Oculto"}
+                      <div className="flex flex-wrap gap-2 mt-2 text-xs">
+                        <span className={clsx("px-2 py-0.5 rounded-full", meal.available ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-600")}>
+                          {meal.available ? "En menu" : "Oculto"}
                         </span>
                         <span className="text-gray-500">Stock: {meal.stock}</span>
                       </div>
                       <div className="flex flex-wrap gap-2 mt-3">
-                        <button
-                          onClick={() => startEdit(meal)}
-                          className="text-xs px-3 py-1.5 rounded-lg border border-gray-200 hover:bg-gray-50"
-                        >
-                          Editar
+                        <button onClick={() => startEdit(meal)} className="text-xs px-3 py-1.5 rounded-lg border hover:bg-gray-50">Editar</button>
+                        <button onClick={() => toggleAvailable(meal)} className="text-xs px-3 py-1.5 rounded-lg border hover:bg-gray-50">
+                          {meal.available ? "Ocultar" : "Publicar"}
                         </button>
-                        <button
-                          onClick={() => toggleAvailable(meal)}
-                          className="text-xs px-3 py-1.5 rounded-lg border border-gray-200 hover:bg-gray-50"
-                        >
-                          {meal.available ? "Ocultar hoy" : "Publicar hoy"}
-                        </button>
-                        <button
-                          onClick={() => meal.id && removeMeal(meal.id)}
-                          className="text-xs px-3 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50"
-                        >
+                        <button onClick={() => meal.id && removeMeal(meal.id)} className="text-xs px-3 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50">
                           Eliminar
                         </button>
                       </div>
@@ -545,122 +474,78 @@ export default function AdminPage() {
 
         {tab === "orders" && (
           <div>
-            <div className="flex flex-col sm:flex-row gap-3 mb-6">
-              <input
-                type="text"
-                placeholder="Buscar orden, nombre, email, especial..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="flex-1 px-4 py-2.5 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none text-sm"
-              />
-            </div>
+            <input
+              type="text"
+              placeholder="Buscar orden, nombre, email, plan..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full sm:w-96 mb-4 px-4 py-2.5 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none text-sm"
+            />
             <div className="flex flex-wrap gap-2 mb-6">
-              {(["all", "pending", "paid", "preparing", "ready", "delivered", "cancelled"] as const).map(
-                (s) => (
-                  <button
-                    key={s}
-                    onClick={() => setFilterStatus(s)}
-                    className={clsx(
-                      "text-xs px-3 py-1.5 rounded-full border",
-                      filterStatus === s
-                        ? "bg-brand-600 text-white border-brand-600"
-                        : "border-gray-200 hover:bg-gray-50"
-                    )}
-                  >
-                    {s === "all" ? "Todos" : STATUS_LABELS[s]}
-                  </button>
-                )
-              )}
+              {(["all", "pending", "paid", "preparing", "ready", "delivered", "cancelled"] as const).map((s) => (
+                <button
+                  key={s}
+                  onClick={() => setFilterStatus(s)}
+                  className={clsx(
+                    "text-xs px-3 py-1.5 rounded-full border",
+                    filterStatus === s ? "bg-brand-600 text-white border-brand-600" : "border-gray-200 hover:bg-gray-50"
+                  )}
+                >
+                  {s === "all" ? "Todos" : STATUS_LABELS[s]}
+                </button>
+              ))}
             </div>
-
             {filteredOrders.length === 0 ? (
               <p className="text-center text-gray-400 py-16">No hay pedidos.</p>
             ) : (
               <div className="space-y-4">
                 {filteredOrders.map((order) => (
-                  <div
-                    key={order.id}
-                    className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm"
-                  >
+                  <div key={order.id} className="bg-white rounded-2xl border p-5 shadow-sm">
                     <div className="flex flex-wrap justify-between gap-2 mb-3">
                       <div>
-                        <div className="font-mono text-sm text-brand-700 font-semibold">
-                          {order.orderNumber}
-                        </div>
+                        <div className="font-mono text-sm text-brand-700 font-semibold">{order.orderNumber}</div>
                         <div className="font-semibold text-lg">{order.customer.name}</div>
-                        <div className="text-sm text-gray-500">
-                          {order.customer.email} · {order.customer.phone}
-                        </div>
+                        <div className="text-sm text-gray-500">{order.customer.email} · {order.customer.phone}</div>
                       </div>
                       <div className="flex flex-col items-end gap-1">
-                        <span
-                          className={clsx(
-                            "text-xs font-medium px-3 py-1 rounded-full",
-                            STATUS_COLORS[order.status]
-                          )}
-                        >
+                        <span className={clsx("text-xs font-medium px-3 py-1 rounded-full", STATUS_COLORS[order.status])}>
                           {STATUS_LABELS[order.status]}
                         </span>
                         {order.type === "special" && (
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">
-                            Especial
-                          </span>
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">Personalizado</span>
+                        )}
+                        {order.packLabel && (
+                          <span className="text-xs text-gray-500">{order.packLabel}</span>
                         )}
                       </div>
                     </div>
-
                     <div className="text-sm space-y-1 mb-3">
-                      <div>
-                        <span className="text-gray-400">Direccion:</span>{" "}
-                        {order.customer.address}, {order.customer.city}{" "}
-                        {order.customer.zip}
-                      </div>
-                      {order.deliveryDate && (
-                        <div>
-                          <span className="text-gray-400">Entrega:</span>{" "}
-                          {order.deliveryDate}
-                        </div>
-                      )}
+                      <div><span className="text-gray-400">Direccion:</span> {order.customer.address}, {order.customer.city} {order.customer.zip}</div>
+                      {order.deliveryDate && <div><span className="text-gray-400">Entrega:</span> {order.deliveryDate}</div>}
                       {order.specialRequest && (
                         <div className="bg-orange-50 border border-orange-100 rounded-lg p-3 mt-2">
-                          <span className="text-orange-800 font-medium">Pedido especial:</span>{" "}
-                          {order.specialRequest}
+                          <span className="text-orange-800 font-medium">Personalizado:</span> {order.specialRequest}
                         </div>
                       )}
                       {order.items?.length > 0 && (
-                        <div>
-                          <span className="text-gray-400">Items:</span>{" "}
-                          {order.items
-                            .map((i) => `${i.qty}x ${i.name}`)
-                            .join(", ")}
-                        </div>
+                        <div><span className="text-gray-400">Items:</span> {order.items.map((i) => `${i.qty}x ${i.name}`).join(", ")}</div>
                       )}
-                      <div>
-                        <span className="text-gray-400">Total:</span>{" "}
-                        <strong className="text-brand-700">
-                          ${order.pricing?.total?.toFixed(2) ?? "0.00"}
-                        </strong>
-                      </div>
+                      <div><span className="text-gray-400">Total:</span> <strong className="text-brand-700">${order.pricing?.total?.toFixed(2) ?? "0.00"}</strong></div>
                     </div>
-
                     <div className="flex flex-wrap gap-2">
-                      {(["paid", "preparing", "ready", "delivered", "cancelled"] as const).map(
-                        (s) => (
-                          <button
-                            key={s}
-                            onClick={() => order.id && changeStatus(order.id, s)}
-                            disabled={order.status === s}
-                            className={clsx(
-                              "text-xs px-3 py-1.5 rounded-lg border",
-                              order.status === s
-                                ? "bg-brand-600 text-white border-brand-600"
-                                : "border-gray-200 hover:bg-gray-50"
-                            )}
-                          >
-                            {STATUS_LABELS[s]}
-                          </button>
-                        )
-                      )}
+                      {(["paid", "preparing", "ready", "delivered", "cancelled"] as const).map((s) => (
+                        <button
+                          key={s}
+                          onClick={() => order.id && changeStatus(order.id, s)}
+                          disabled={order.status === s}
+                          className={clsx(
+                            "text-xs px-3 py-1.5 rounded-lg border",
+                            order.status === s ? "bg-brand-600 text-white border-brand-600" : "border-gray-200 hover:bg-gray-50"
+                          )}
+                        >
+                          {STATUS_LABELS[s]}
+                        </button>
+                      ))}
                     </div>
                   </div>
                 ))}
